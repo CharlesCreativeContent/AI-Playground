@@ -1,1 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Playground</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0b0b0f;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px 80px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 64px;
+      max-width: 620px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #1a1a2e;
+      border: 1px solid #3a3a6e;
+      color: #a78bfa;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: #888;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .card {
+      background: #111118;
+      border: 1px solid #1e1e2e;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 16px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    /* Per-card accent colors */
+    .card-red  { --accent: #ff4e4e; }
+    .card-purple { --accent: #a78bfa; }
+    .card-green { --accent: #4ade80; }
+    .card-blue  { --accent: #38bdf8; }
+
+    .card:hover { border-color: var(--accent); }
+    .card:hover .card-icon { background: var(--accent); color: #0b0b0f; }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #1e1e2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: background 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f0f0f0;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: #777;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .card-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .card-link::after { content: '→'; }
+
+    footer {
+      margin-top: 72px;
+      color: #333;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="badge">AI Playground</div>
+    <h1>Build & Explore with AI</h1>
+    <p>A collection of hands-on AI demos covering image generation, art, game assets, and music. Pick a project and start experimenting.</p>
+  </div>
+
+  <div class="grid">
+
+    <a href="Projects/thumbnail-maker/index.html" class="card card-red">
+      <div class="card-icon">🖼️</div>
+      <div class="card-title">Thumbnail Maker</div>
+      <div class="card-desc">Generate eye-catching video thumbnails using AI. Describe your content and choose a style to produce the perfect click-worthy image.</div>
+      <span class="card-link">Open project</span>
+    </a>
+
+    <a href="Projects/anime-generator/index.html" class="card card-purple">
+      <div class="card-icon">✨</div>
+      <div class="card-title">Anime Generator</div>
+      <div class="card-desc">Create stunning anime-style artwork from text prompts. Pick an art style and mood to generate original characters and scenes.</div>
+      <span class="card-link">Open project</span>
+    </a>
+
+    <a href="Projects/video-game-sprites/index.html" class="card card-green">
+      <div class="card-icon">🎮</div>
+      <div class="card-title">Video Game Sprites</div>
+      <div class="card-desc">Design pixel-perfect game sprites with AI. Choose your genre, color palette, and resolution to generate full sprite sheets.</div>
+      <span class="card-link">Open project</span>
+    </a>
+
+    <a href="Projects/music-generator/index.html" class="card card-blue">
+      <div class="card-icon">🎵</div>
+      <div class="card-title">Music Generator</div>
+      <div class="card-desc">Generate original music tracks from a simple description. Select a genre, tempo, and duration to produce custom AI-made audio.</div>
+      <span class="card-link">Open project</span>
+    </a>
+
+  </div>
+
+  <footer>AI Playground &mdash; demos &amp; experiments</footer>
+
+</body>
+</html>
