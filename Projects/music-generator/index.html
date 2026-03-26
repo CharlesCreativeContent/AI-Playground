@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Music Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a0a14;
+      color: #e8e8ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 8px; color: #38bdf8; }
+    p.subtitle { color: #aaa; margin-bottom: 36px; font-size: 1rem; }
+    .card {
+      background: #10101e;
+      border: 1px solid #1e1e3a;
+      border-radius: 12px;
+      padding: 32px;
+      width: 100%;
+      max-width: 600px;
+    }
+    label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: #ccc; }
+    textarea, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #1e1e3a;
+      background: #0a0a14;
+      color: #e8e8ff;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    textarea { resize: vertical; height: 90px; }
+    .row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .row > div { flex: 1; }
+    .row select { margin-bottom: 0; }
+    .genre-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .genre-btn {
+      background: #0a0a14;
+      border: 2px solid #1e1e3a;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: #e8e8ff;
+      transition: border-color 0.2s;
+    }
+    .genre-btn:hover, .genre-btn.active { border-color: #38bdf8; color: #38bdf8; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #38bdf8;
+      color: #0a0a14;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #0ea5e9; }
+    .player {
+      margin-top: 28px;
+      background: #0a0a14;
+      border: 1px solid #1e1e3a;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .waveform {
+      height: 60px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1e1e3a 0px, #1e1e3a 2px,
+        #0a0a14 2px, #0a0a14 8px
+      );
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      font-size: 0.85rem;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #555;
+      font-size: 0.85rem;
+    }
+    .play-btn {
+      width: 36px; height: 36px;
+      background: #1e1e3a;
+      border: none;
+      border-radius: 50%;
+      color: #38bdf8;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .progress { flex: 1; height: 4px; background: #1e1e3a; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <h1>AI Music Generator</h1>
+  <p class="subtitle">Generate original music tracks with AI</p>
+
+  <div class="card">
+    <label for="prompt">Describe Your Track</label>
+    <textarea id="prompt" placeholder="e.g. An uplifting lo-fi hip hop beat with soft piano, warm bass, and rain sounds in the background..."></textarea>
+
+    <label>Genre</label>
+    <div class="genre-grid">
+      <div class="genre-btn active">Lo-Fi</div>
+      <div class="genre-btn">Electronic</div>
+      <div class="genre-btn">Orchestral</div>
+      <div class="genre-btn">Hip Hop</div>
+      <div class="genre-btn">Ambient</div>
+      <div class="genre-btn">Jazz</div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Tempo</label>
+        <select>
+          <option>Slow (60–80 BPM)</option>
+          <option>Medium (80–110 BPM)</option>
+          <option selected>Chill (90–100 BPM)</option>
+          <option>Fast (120–140 BPM)</option>
+        </select>
+      </div>
+      <div>
+        <label>Duration</label>
+        <select>
+          <option>30 seconds</option>
+          <option selected>1 minute</option>
+          <option>2 minutes</option>
+          <option>3 minutes</option>
+        </select>
+      </div>
+    </div>
+
+    <button>Generate Track</button>
+
+    <div class="player">
+      <div class="waveform">Waveform will render here</div>
+      <div class="controls">
+        <button class="play-btn">&#9654;</button>
+        <span>0:00</span>
+        <div class="progress"></div>
+        <span>1:00</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
