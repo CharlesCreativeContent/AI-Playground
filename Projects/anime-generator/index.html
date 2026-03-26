@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Anime Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0d0d1a;
+      color: #f0eeff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 8px; color: #a78bfa; }
+    p.subtitle { color: #aaa; margin-bottom: 36px; font-size: 1rem; }
+    .card {
+      background: #13132a;
+      border: 1px solid #2a2a50;
+      border-radius: 12px;
+      padding: 32px;
+      width: 100%;
+      max-width: 600px;
+    }
+    label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: #ccc; }
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #0d0d1a;
+      color: #f0eeff;
+      font-size: 1rem;
+      margin-bottom: 20px;
+      resize: vertical;
+      height: 100px;
+    }
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #0d0d1a;
+      color: #f0eeff;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      background: #1e1e40;
+      border: 1px solid #4c4caa;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .tag:hover, .tag.active { background: #a78bfa; color: #0d0d1a; border-color: #a78bfa; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #a78bfa;
+      color: #0d0d1a;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #8b6ef0; }
+    .preview {
+      margin-top: 28px;
+      background: #0d0d1a;
+      border: 1px dashed #2a2a50;
+      border-radius: 8px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>AI Anime Generator</h1>
+  <p class="subtitle">Create stunning anime-style artwork with AI</p>
+
+  <div class="card">
+    <label for="prompt">Character / Scene Description</label>
+    <textarea id="prompt" placeholder="e.g. A silver-haired girl in a school uniform standing under cherry blossoms at sunset..."></textarea>
+
+    <label for="artstyle">Art Style</label>
+    <select id="artstyle">
+      <option>Shonen (Action)</option>
+      <option>Shojo (Romantic)</option>
+      <option>Seinen (Mature)</option>
+      <option>Chibi (Cute)</option>
+      <option>Isekai (Fantasy)</option>
+      <option>Mecha</option>
+    </select>
+
+    <label>Mood Tags</label>
+    <div class="tag-row">
+      <span class="tag active">Dramatic</span>
+      <span class="tag">Peaceful</span>
+      <span class="tag">Mysterious</span>
+      <span class="tag">Joyful</span>
+      <span class="tag">Melancholy</span>
+      <span class="tag">Epic</span>
+    </div>
+
+    <button>Generate Anime Art</button>
+
+    <div class="preview">Generated artwork will appear here</div>
+  </div>
+</body>
+</html>

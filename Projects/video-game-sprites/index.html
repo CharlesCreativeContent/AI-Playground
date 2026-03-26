@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Video Game Sprite Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a1a0a;
+      color: #e0ffe0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 8px; color: #4ade80; }
+    p.subtitle { color: #aaa; margin-bottom: 36px; font-size: 1rem; }
+    .card {
+      background: #0f1f0f;
+      border: 1px solid #1e3a1e;
+      border-radius: 12px;
+      padding: 32px;
+      width: 100%;
+      max-width: 600px;
+    }
+    label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: #ccc; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #1e3a1e;
+      background: #0a1a0a;
+      color: #e0ffe0;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    textarea { resize: vertical; height: 90px; }
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .size-btn {
+      background: #0a1a0a;
+      border: 2px solid #1e3a1e;
+      border-radius: 8px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: #e0ffe0;
+      transition: border-color 0.2s;
+    }
+    .size-btn:hover, .size-btn.active { border-color: #4ade80; color: #4ade80; }
+    .row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .row > div { flex: 1; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #4ade80;
+      color: #0a1a0a;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #22c55e; }
+    .preview {
+      margin-top: 28px;
+      background: #0a1a0a;
+      border: 1px dashed #1e3a1e;
+      border-radius: 8px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 0.9rem;
+      gap: 8px;
+    }
+    .pixel-hint { font-size: 0.75rem; color: #2e6e2e; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>AI Sprite Generator</h1>
+  <p class="subtitle">Create pixel-perfect video game sprites with AI</p>
+
+  <div class="card">
+    <label for="character">Character Description</label>
+    <input type="text" id="character" placeholder="e.g. Knight in golden armor holding a glowing sword" />
+
+    <label for="notes">Additional Details</label>
+    <textarea id="notes" placeholder="Describe animations, colors, or special effects you want..."></textarea>
+
+    <div class="row">
+      <div>
+        <label for="genre">Game Genre</label>
+        <select id="genre">
+          <option>RPG / Fantasy</option>
+          <option>Platformer</option>
+          <option>Top-Down Shooter</option>
+          <option>Fighting Game</option>
+          <option>Metroidvania</option>
+          <option>Puzzle</option>
+        </select>
+      </div>
+      <div>
+        <label for="palette">Color Palette</label>
+        <select id="palette">
+          <option>Full Color</option>
+          <option>16-bit (SNES)</option>
+          <option>8-bit (NES)</option>
+          <option>Game Boy</option>
+          <option>Custom</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Sprite Size</label>
+    <div class="size-grid">
+      <div class="size-btn">16×16</div>
+      <div class="size-btn active">32×32</div>
+      <div class="size-btn">64×64</div>
+      <div class="size-btn">128×128</div>
+    </div>
+
+    <button>Generate Sprite</button>
+
+    <div class="preview">
+      <span>Sprite sheet will appear here</span>
+      <span class="pixel-hint">[ idle | walk | run | attack | jump ]</span>
+    </div>
+  </div>
+</body>
+</html>

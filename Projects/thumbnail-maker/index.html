@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Thumbnail Maker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #f1f1f1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 8px; color: #ff4e4e; }
+    p.subtitle { color: #aaa; margin-bottom: 36px; font-size: 1rem; }
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2e2e2e;
+      border-radius: 12px;
+      padding: 32px;
+      width: 100%;
+      max-width: 600px;
+    }
+    label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: #ccc; }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #111;
+      color: #f1f1f1;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    textarea { resize: vertical; height: 90px; }
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .style-option {
+      background: #111;
+      border: 2px solid #333;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: border-color 0.2s;
+    }
+    .style-option:hover, .style-option.active { border-color: #ff4e4e; color: #ff4e4e; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #ff4e4e;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #e03c3c; }
+    .preview {
+      margin-top: 28px;
+      background: #111;
+      border: 1px dashed #333;
+      border-radius: 8px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>AI Thumbnail Maker</h1>
+  <p class="subtitle">Generate eye-catching thumbnails for your videos using AI</p>
+
+  <div class="card">
+    <label for="title">Video Title</label>
+    <input type="text" id="title" placeholder="e.g. 10 Productivity Hacks That Changed My Life" />
+
+    <label for="desc">Description / Key Elements</label>
+    <textarea id="desc" placeholder="Describe the mood, colors, or elements you want in the thumbnail..."></textarea>
+
+    <label>Style</label>
+    <div class="style-grid">
+      <div class="style-option active">Bold &amp; Bright</div>
+      <div class="style-option">Minimal</div>
+      <div class="style-option">Cinematic</div>
+      <div class="style-option">Gaming</div>
+      <div class="style-option">Tutorial</div>
+      <div class="style-option">Vlog</div>
+    </div>
+
+    <button>Generate Thumbnail</button>
+
+    <div class="preview">Thumbnail preview will appear here</div>
+  </div>
+</body>
+</html>
